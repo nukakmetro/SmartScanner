@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24299" systemVersion="24G90" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="AppSession" representedClassName="AppSession" syncable="YES" codeGenerationType="class">
+        <attribute name="date" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="bluetoothDevices" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="MyBluetoothDevice" inverseName="session" inverseEntity="MyBluetoothDevice"/>
+        <relationship name="wifiDevices" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="WifiDevice" inverseName="session" inverseEntity="WifiDevice"/>
+    </entity>
+    <entity name="BluetoothDevices" representedClassName="BluetoothDevices" syncable="YES" codeGenerationType="class">
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="uuid" attributeType="UUID" usesScalarValueType="NO"/>
+        <relationship name="devices" toMany="YES" deletionRule="Nullify" destinationEntity="MyBluetoothDevice" inverseName="group" inverseEntity="MyBluetoothDevice"/>
+    </entity>
+    <entity name="MyBluetoothDevice" representedClassName="MyBluetoothDevice" syncable="YES" codeGenerationType="class">
+        <attribute name="name" attributeType="String" defaultValueString="&quot;Отсутствует"/>
+        <attribute name="rssi" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="uuid" attributeType="UUID" usesScalarValueType="NO"/>
+        <relationship name="group" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="BluetoothDevices" inverseName="devices" inverseEntity="BluetoothDevices"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="AppSession" inverseName="bluetoothDevices" inverseEntity="AppSession"/>
+    </entity>
+    <entity name="WifiDevice" representedClassName="WifiDevice" syncable="YES" codeGenerationType="class">
+        <attribute name="brand" attributeType="String"/>
+        <attribute name="ipAddress" attributeType="String"/>
+        <attribute name="mac" attributeType="String"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="uuid" attributeType="UUID" usesScalarValueType="NO"/>
+        <relationship name="group" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="WifiGroup" inverseName="devices" inverseEntity="WifiGroup"/>
+        <relationship name="session" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="AppSession" inverseName="wifiDevices" inverseEntity="AppSession"/>
+    </entity>
+    <entity name="WifiGroup" representedClassName="WifiGroup" syncable="YES" codeGenerationType="class">
+        <attribute name="timestamp" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="uuid" attributeType="UUID" usesScalarValueType="NO"/>
+        <relationship name="devices" toMany="YES" deletionRule="Nullify" destinationEntity="WifiDevice" inverseName="group" inverseEntity="WifiDevice"/>
+    </entity>
+</model>
